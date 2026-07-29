@@ -1,0 +1,27 @@
+From b507a8ebf4207d7ed6e4ec4d8df6ca9df5f30f15 Mon Sep 17 00:00:00 2001
+From: Sandeep Samaylal <sandeep@example.com>
+Date: Wed, 29 Jul 2026 00:00:00 +0000
+Subject: [PATCH] scull: fix include path resolution for external kbuild
+
+Use $(src) instead of $(PWD) so include paths resolve correctly when built
+through the kernel build system.
+
+---
+ scull/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/scull/Makefile b/scull/Makefile
+index 0461674..ce950e1 100644
+--- a/scull/Makefile
++++ b/scull/Makefile
+@@ -8,7 +8,7 @@ else
+   DEBFLAGS = -O2
+ endif
+ 
+-LDDINC=$(PWD)/../include
++LDDINC=$(src)/../include
+ 
+ EXTRA_CFLAGS += $(DEBFLAGS)
+ EXTRA_CFLAGS += -I$(LDDINC)
+-- 
+2.34.1

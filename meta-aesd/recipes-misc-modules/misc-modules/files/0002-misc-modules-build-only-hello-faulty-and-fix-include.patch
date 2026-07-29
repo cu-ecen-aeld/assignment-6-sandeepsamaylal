@@ -1,0 +1,23 @@
+--- a/misc-modules/Makefile
++++ b/misc-modules/Makefile
+@@ -5,7 +5,7 @@
+ # This conditional selects whether we are being included from the
+ # kernel Makefile or not.
+ 
+-LDDINC=$(PWD)/../include
++LDDINC=$(src)/../include
+ EXTRA_CFLAGS += -I$(LDDINC)
+ 
+ ifeq ($(KERNELRELEASE),)
+@@ -30,8 +30,7 @@
+ .PHONY: modules modules_install clean
+ 
+ else
+-    # called from kernel build system: just declare what our modules are
+-    obj-m := hello.o hellop.o seq.o jiq.o sleepy.o complete.o \
+-             silly.o faulty.o kdatasize.o kdataalign.o jit.o
++    obj-m := hello.o faulty_aesd.o
++    faulty_aesd-objs := faulty.o
+ endif
+ 
+ 

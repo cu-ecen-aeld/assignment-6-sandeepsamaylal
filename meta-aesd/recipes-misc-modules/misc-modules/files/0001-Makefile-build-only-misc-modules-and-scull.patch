@@ -1,0 +1,27 @@
+From 26c4f1d7db316c44b1ce3022dc6dc52db790f05a Mon Sep 17 00:00:00 2001
+From: Sandeep Samaylal <sandeep@example.com>
+Date: Wed, 29 Jul 2026 00:00:00 +0000
+Subject: [PATCH] Makefile: build only misc-modules and scull
+
+Limit ldd3 top-level build targets for assignment packaging.
+
+---
+ Makefile | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index a8b3f57..33ddb05 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,8 +1,5 @@
+ 
+-SUBDIRS =  misc-progs misc-modules \
+-           skull scull scullc scullp lddbus sculld scullv shortprint simple tty \
+-	   pci usb\
+-	   sbull snull short
++SUBDIRS = misc-modules scull
+ 
+ all: subdirs
+ 
+-- 
+2.34.1

@@ -1,0 +1,22 @@
+#!/bin/sh
+
+case "$1" in
+    start)
+        modprobe hello
+        modprobe faulty_aesd
+        ;;
+    stop)
+        rmmod faulty_aesd || true
+        rmmod hello || true
+        ;;
+    restart)
+        "$0" stop
+        "$0" start
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac
+
+exit 0
